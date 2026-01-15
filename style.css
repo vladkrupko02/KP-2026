@@ -1,0 +1,179 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Контейнер */
+.container {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Светлая тема */
+.light-theme {
+  background-color: #f6f6f6;
+  color: #111;
+}
+
+/* Тёмная тема */
+.dark-theme {
+  background-color: #111;
+  color: #f6f6f6;
+}
+
+/* Шапка */
+header {
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+}
+header h1 {
+  margin: 0 0 8px;
+}
+header nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+header nav a {
+  text-decoration: none;
+  font-weight: 500;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+header nav a:hover {
+  opacity: 0.7;
+}
+#theme-toggle {
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+#theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+/* Карусель */
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 24px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;          /* создаёт соотношение сторон, чтобы блок имел высоту */
+  background: #000;              /* фон загрузки */
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.slide.is-active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;                  
+  object-fit: cover;             
+  display: block;
+}
+
+/* Фильмы */
+section {
+  margin: 16px 0;
+  padding: 0 16px;
+}
+h2 {
+  text-align: center;
+}
+figure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+figure img {
+  border-radius: 12px;
+  width: 30%;
+  min-width: 220px;
+  transition: transform 0.25s;
+}
+figure img:hover {
+  transform: scale(1.05);
+}
+
+/* Контакты внизу */
+.contact-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px;
+  background: rgba(100, 100, 100, 0.9);
+  backdrop-filter: blur(6px);
+}
+.contact-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+}
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+/* Подвал */
+footer {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Светлая и тёмная */
+.light-theme .contact-bar {
+  background: rgba(240, 240, 240, 0.9);
+  color: #111;
+}
+.light-theme .contact-link {
+  color: #111;
+}
+.dark-theme .contact-bar {
+  background: rgba(34, 34, 34, 0.9);
+}
+.dark-theme .contact-link {
+  color: #f6f6f6;
+}
+
+/* Адаптация */
+@media (min-width: 1440px) {
+  body {
+    justify-content: flex-start;
+  }
+  .container {
+    margin: 0 auto;
+  }
+}
